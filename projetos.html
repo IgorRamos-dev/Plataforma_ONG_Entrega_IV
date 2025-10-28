@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plataforma para ONGs: projetos, doações, voluntariado e transparência.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Projetos sociais | Plataforma ONG</title>
+  <link rel="preload" href="/css/style.css" as="style">
+  
+  <link rel="stylesheet" href="style_ep2.css"><link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style_ep2.css">
+</head>
+<body>
+<main id="app"></main>
+
+  <a class="skip" href="#conteudo">Pular para conteúdo</a>
+  <header role="banner" class="topbar">
+    <div class="container">
+      <a class="logo" href="/index.html" aria-label="Página inicial">Plataforma ONG</a>
+      <nav aria-label="Principal">
+        <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu" class="menu">
+          <li><a href="/sobre.html">Sobre</a></li>
+<li class="has-sub">
+            <a href="/projetos.html">Projetos</a>
+            <ul class="submenu" aria-label="Submenu Projetos">
+              <li><a href="/projetos.html#educacao">Educação</a></li>
+              <li><a href="/projetos.html#saude">Saúde</a></li>
+              <li><a href="/projetos.html#meio-ambiente">Meio Ambiente</a></li>
+            </ul>
+          </li>
+
+          <li><a href="/voluntariado.html">Voluntariado</a></li>
+          <li><a href="/doacoes.html">Doações</a></li>
+          <li><a href="/transparencia.html">Transparência</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1" class="container">
+  <h2 id="meio-ambiente">Meio Ambiente</h2>
+  <h2 id="saude">Saúde</h2>
+  <h2 id="educacao">Educação</h2>
+
+<article class="card">
+  <h1>Projetos sociais</h1>
+  <p>Veja os projetos ativos, seus objetivos e indicadores.</p>
+  <table class="table" aria-describedby="legendaProj">
+    <thead>
+      <tr><th>Projeto</th><th>Categoria</th><th>Status</th><th>Meta (R$)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Projeto A</td><td>Educação</td><td>Em andamento</td><td>50.000</td></tr>
+      <tr><td>Projeto B</td><td>Saúde</td><td>Planejado</td><td>30.000</td></tr>
+      <tr><td>Projeto C</td><td>Meio ambiente</td><td>Concluído</td><td>20.000</td></tr>
+    </tbody>
+  \1
+
+  <div class="card__meta">
+    <span class="badge badge--info">Ativo</span>
+    <span class="tag">Educação</span>
+    <span class="tag">Saúde</span>
+    <span class="tag">Meio Ambiente</span>
+  </div>
+  <p id="legendaProj">Tabela de exemplo. Dados fictícios.</p>
+</article>
+
+  
+<section class="section">
+  <div class="container">
+    <h2>Projetos em destaque</h2>
+    <div class="projetos-grid mt-3">
+      <article class="card">
+        <div class="card__thumb"><img src="img/proj1.jpg" alt="Reforço Escolar"></div>
+        <div class="card__body">
+          <h3>Reforço Escolar</h3>
+          <p class="text-muted">Aulas de apoio para crianças do bairro.</p>
+          <div class="card__meta">
+            <span class="badge badge--info">Ativo</span>
+            <span class="tag">Educação</span>
+            <span class="tag">2025</span>
+          </div>
+          <a class="btn mt-2" href="#educacao">Saiba mais</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__thumb"><img src="img/proj2.jpg" alt="Atenção Básica"></div>
+        <div class="card__body">
+          <h3>Atenção Básica</h3>
+          <p class="text-muted">Ações de prevenção e orientação de saúde.</p>
+          <div class="card__meta">
+            <span class="badge badge--info">Em andamento</span>
+            <span class="tag">Saúde</span>
+            <span class="tag">2025</span>
+          </div>
+          <a class="btn mt-2" href="#saude">Saiba mais</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card__thumb"><img src="img/proj3.jpg" alt="Horta & Reciclagem"></div>
+        <div class="card__body">
+          <h3>Horta & Reciclagem</h3>
+          <p class="text-muted">Oficinas de compostagem e hortas comunitárias.</p>
+          <div class="card__meta">
+            <span class="badge badge--info">Planejado</span>
+            <span class="tag">Meio Ambiente</span>
+            <span class="tag">2025</span>
+          </div>
+          <a class="btn mt-2" href="#meio-ambiente">Saiba mais</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+  <footer class="rodape" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2025 Plataforma ONG — Acessível, segura e aberta.</p>
+    </div>
+  </footer>
+  <script src="/js/masks.js" defer></script>
+  <script src="/js/menu.js" defer></script>
+  <script src="/js/cha
+  <script type="module" src="js/templates.js"></script>
+  <script type="module" src="js/forms.js"></script>
+  <script type="module" src="js/app.js"></script>
+rts.js" defer></script>
+</body>
+</html>
+
+<!-- badges-applied -->

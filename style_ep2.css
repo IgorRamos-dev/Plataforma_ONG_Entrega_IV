@@ -1,0 +1,408 @@
+
+/* =========================================================
+   EP II – Estilização e Leiautes (Camada complementar)
+   Projeto: Plataforma ONG (Caramelo)
+   Como usar: inclua APÓS a style.css existente
+   <link rel="stylesheet" href="/css/style.css">
+   <link rel="stylesheet" href="style_ep2.css">
+   ========================================================= */
+
+/* ------------------------------
+   1) DESIGN SYSTEM (Tokens)
+   ------------------------------ */
+:root {
+  /* — Paleta mínima de 8 cores — */
+  --color-primary-700: #0f766e;
+  --color-primary-500: #14b8a6;
+  --color-primary-300: #5eead4;
+
+  --color-secondary-700: #7c3aed;
+  --color-secondary-500: #8b5cf6;
+  --color-secondary-300: #c4b5fd;
+
+  --neutral-900: #0b1222;
+  --neutral-700: #334155;
+  --neutral-500: #64748b;
+  --neutral-300: #cbd5e1;
+  --neutral-100: #f1f5f9;
+  --neutral-0:   #ffffff;
+
+  --success-600: #16a34a;
+  --warning-600: #d97706;
+  --danger-600:  #dc2626;
+  --info-600:    #2563eb;
+
+  /* Tipografia (5+ tamanhos) */
+  --fs-2xl: clamp(2rem, 1.8rem + 1vw, 2.75rem);
+  --fs-xl:  clamp(1.5rem, 1.2rem + .8vw, 2rem);
+  --fs-lg:  clamp(1.25rem, 1.1rem + .4vw, 1.5rem);
+  --fs-md:  1rem;
+  --fs-sm:  .875rem;
+  --fs-xs:  .75rem;
+
+  /* Espaçamentos modulares */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+
+  /* Raios e sombras */
+  --radius-sm: .5rem;
+  --radius-md: .75rem;
+  --radius-lg: 1.25rem;
+
+  --shadow-1: 0 2px 10px rgba(2,8,23,.06);
+  --shadow-2: 0 6px 24px rgba(2,8,23,.08);
+
+  /* Foco acessível */
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, .35);
+}
+
+/* Tipografia base (não conflita com style.css) */
+body {
+  line-height: 1.6;
+  background: var(--neutral-100);
+  color: var(--neutral-900);
+}
+
+/* Utilitários de espaçamento (exemplos) */
+.p-2 { padding: var(--space-2); }
+.p-3 { padding: var(--space-3); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mb-3 { margin-bottom: var(--space-3); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+
+/* Foco claro e consistente */
+a, button, [tabindex]:not([tabindex="-1"]) {
+  outline: none;
+}
+a:focus-visible, button:focus-visible, .menu a:focus-visible, .btn:focus-visible {
+  box-shadow: var(--focus-ring);
+  border-radius: .5rem;
+}
+
+/* ------------------------------
+   2) GRID PRINCIPAL (12 colunas)
+   ------------------------------ */
+
+/* Contêiner fluido responsivo (reutiliza .container existente) */
+.container {
+  width: min(1120px, 92%);
+}
+
+/* Grid de 12 colunas semânticas */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+/* Spans utilitários (ex.: <div class="col-6 md:col-12"> */
+[class^="col-"] { min-width: 0; }
+.col-12 { grid-column: span 12; }
+.col-10 { grid-column: span 10; }
+.col-8  { grid-column: span 8; }
+.col-6  { grid-column: span 6; }
+.col-4  { grid-column: span 4; }
+.col-3  { grid-column: span 3; }
+.col-2  { grid-column: span 2; }
+
+/* Breakpoints utilitários (5 pontos) */
+@media (max-width: 1440px) {
+  .xl\:col-12 { grid-column: span 12; }
+  .xl\:col-8 { grid-column: span 8; }
+}
+@media (max-width: 1200px) {
+  .lg\:col-12 { grid-column: span 12; }
+  .lg\:col-6  { grid-column: span 6; }
+}
+@media (max-width: 992px) {
+  .md\:col-12 { grid-column: span 12; }
+  .md\:col-8  { grid-column: span 8; }
+  .md\:col-6  { grid-column: span 6; }
+}
+@media (max-width: 768px) {
+  .sm\:col-12 { grid-column: span 12; }
+  .sm\:col-6  { grid-column: span 6; }
+}
+@media (max-width: 480px) {
+  .xs\:col-12 { grid-column: span 12; }
+  .xs\:col-6  { grid-column: span 6; }
+}
+
+/* Layouts específicos */
+.section {
+  margin: var(--space-5) 0;
+}
+.card {
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-1);
+}
+
+/* Hero com Grid */
+.hero {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: var(--space-4);
+  background: linear-gradient(180deg, #ecfeff 0%, #f8fafc 100%);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+@media (max-width: 992px) {
+  .hero { grid-template-columns: 1fr; }
+}
+
+/* Galeria responsiva com grid (substitui columns quando preciso) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .75rem;
+}
+@media (max-width: 992px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .gallery { grid-template-columns: 1fr; } }
+
+/* ------------------------------
+   3) NAVEGAÇÃO (Dropdown + Mobile)
+   ------------------------------ */
+
+/* Topbar já existe; adicionamos dropdown e hambúrguer */
+/* Estrutura esperada:
+   .topbar .menu > li.has-sub > a + ul.submenu
+*/
+.menu { position: relative; }
+.menu > li { position: relative; }
+.menu > li > a {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+  text-decoration: none;
+  color: var(--neutral-900);
+}
+.menu > li > a:hover { background: var(--neutral-100); }
+
+/* Submenu dropdown */
+.has-sub > .submenu {
+  position: absolute;
+  inset: auto auto auto 0;
+  transform: translateY(.5rem);
+  min-width: 220px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+  padding: .5rem;
+  list-style: none;
+  margin: 0;
+  display: none;
+  z-index: 20;
+}
+.has-sub:hover > .submenu,
+.has-sub:focus-within > .submenu { display: block; }
+.submenu a {
+  display: block;
+  padding: .5rem .6rem;
+  border-radius: .5rem;
+  color: var(--neutral-900);
+  text-decoration: none;
+}
+.submenu a:hover { background: var(--neutral-100); }
+
+/* Mobile (hambúrguer) – usa .menu-btn já existente */
+.menu-btn {
+  display: none;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-300);
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+}
+@media (max-width: 768px) {
+  .menu-btn { display: inline-flex; }
+  .menu {
+    position: absolute;
+    right: var(--space-2);
+    top: calc(56px + var(--space-2));
+    flex-direction: column;
+    background: var(--neutral-0);
+    border: 1px solid var(--neutral-300);
+    border-radius: var(--radius-md);
+    padding: .5rem;
+    box-shadow: var(--shadow-2);
+    display: none;
+  }
+  .menu.is-open { display: flex; }
+}
+
+/* (JS existente /js/menu.js pode alternar .is-open no #menu) */
+
+/* ------------------------------
+   4) COMPONENTES
+   ------------------------------ */
+
+/* Botões com estados */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .5rem;
+  padding: .75rem 1rem;
+  border-radius: .65rem;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  background: var(--color-primary-700);
+  color: #fff;
+  transition: transform .12s ease, filter .2s ease;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.02); }
+.btn:active { transform: translateY(0); filter: brightness(.96); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.btn.secondary { background: var(--color-secondary-700); }
+.btn.ghost { background: transparent; color: var(--color-primary-700); border: 1px solid var(--color-primary-300); }
+.btn.outline { background: transparent; color: var(--neutral-900); border: 1px solid var(--neutral-300); }
+
+/* Cards responsivos para projetos (reaproveita .card) */
+.card--project .card__thumb img { width: 100%; border-radius: var(--radius-md); display: block; }
+.card--project .card__body { margin-top: var(--space-2); }
+.card--project .card__meta { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+/* Formulários com validação visual */
+input, select, textarea {
+  border: 1px solid var(--neutral-300);
+  border-radius: .6rem;
+  padding: .6rem .7rem;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus { box-shadow: var(--focus-ring); outline: none; }
+input:valid { border-color: var(--success-600); }
+input:invalid { border-color: var(--danger-600); }
+.form-hint { font-size: var(--fs-xs); color: var(--neutral-500); }
+.form-error { font-size: var(--fs-xs); color: var(--danger-600); }
+
+/* Alerts */
+.alert {
+  border-radius: var(--radius-md);
+  padding: .9rem 1rem;
+  display: grid; grid-template-columns: auto 1fr; gap: .6rem;
+  border: 1px solid transparent;
+}
+.alert--success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.alert--warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.alert--danger  { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.alert--info    { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+
+/* Toasts (posição fixa; controlar com classe .show via JS) */
+.toast {
+  position: fixed; right: var(--space-2); bottom: var(--space-2);
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+  padding: .8rem 1rem;
+  min-width: 260px;
+  display: none;
+}
+.toast.show { display: block; }
+
+/* Modal sem JS (usando :target) 
+   Estrutura sugerida:
+   <a href="#modal1" class="btn">Abrir modal</a>
+   <div class="modal" id="modal1">
+     <a href="#" class="modal__overlay" aria-label="Fechar"></a>
+     <div class="modal__card">...</div>
+   </div>
+*/
+.modal {
+  position: fixed; inset: 0; display: none; place-items: center;
+  background: rgba(2, 8, 23, .45);
+  padding: var(--space-3);
+}
+.modal:target { display: grid; }
+.modal__card {
+  background: var(--neutral-0);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  width: min(640px, 92vw);
+  box-shadow: var(--shadow-2);
+  position: relative;
+}
+.modal__close { position: absolute; top: .75rem; right: .75rem; }
+
+/* Badges & tags */
+.badge, .tag {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .25rem .5rem;
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  border: 1px solid var(--neutral-300);
+  background: var(--neutral-0);
+}
+.badge--success { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+.badge--warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+.badge--danger  { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+.badge--info    { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+
+/* ------------------------------
+   5) EXEMPLOS DE LEIAUTES ESPECÍFICOS
+   ------------------------------ */
+
+/* Lista de projetos em cartões */
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+@media (max-width: 992px) { .projetos-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .projetos-grid { grid-template-columns: 1fr; } }
+
+/* Seção de doações (destaque) */
+.donate {
+  background: linear-gradient(135deg, var(--color-primary-300), #ffffff);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+/* Transparência: tabela responsiva */
+.table-responsive {
+  overflow: auto;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+}
+
+/* ------------------------------
+   6) ACESSIBILIDADE E MISC
+   ------------------------------ */
+.skip {
+  position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden;
+}
+.skip:focus { left: var(--space-2); top: var(--space-2); width: auto; height: auto; background: var(--neutral-0); padding: .5rem .75rem; border-radius: .5rem; box-shadow: var(--focus-ring); }
+
+/* Rodapé refinado */
+.rodape { color: var(--neutral-500); }
+.rodape a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ------------------------------
+   7) HELPER PARA DEMO DE SUBMENU
+   ------------------------------ */
+.menu > li.has-sub > a::after {
+  content: "▾"; font-size: .75em; opacity: .8;
+}
+
+/* ------------------------------
+   8) EXEMPLOS DE UTILITÁRIOS
+   ------------------------------ */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-muted { color: var(--neutral-500); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.shadow-1 { box-shadow: var(--shadow-1); }
+.shadow-2 { box-shadow: var(--shadow-2); }
+

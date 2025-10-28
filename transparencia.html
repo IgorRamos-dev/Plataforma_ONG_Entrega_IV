@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plataforma para ONGs: projetos, doações, voluntariado e transparência.">
+  <meta name="theme-color" content="#0f766e">
+  <title>Transparência | Plataforma ONG</title>
+  <link rel="preload" href="/css/style.css" as="style">
+  
+  <link rel="stylesheet" href="style_ep2.css"><link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style_ep2.css">
+</head>
+<body>
+<main id="app"></main>
+
+  <a class="skip" href="#conteudo">Pular para conteúdo</a>
+  <header role="banner" class="topbar">
+    <div class="container">
+      <a class="logo" href="/index.html" aria-label="Página inicial">Plataforma ONG</a>
+      <nav aria-label="Principal">
+        <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu" class="menu">
+          <li><a href="/sobre.html">Sobre</a></li>
+<li class="has-sub">
+            <a href="/projetos.html">Projetos</a>
+            <ul class="submenu" aria-label="Submenu Projetos">
+              <li><a href="/projetos.html#educacao">Educação</a></li>
+              <li><a href="/projetos.html#saude">Saúde</a></li>
+              <li><a href="/projetos.html#meio-ambiente">Meio Ambiente</a></li>
+            </ul>
+          </li>
+
+          <li><a href="/voluntariado.html">Voluntariado</a></li>
+          <li><a href="/doacoes.html">Doações</a></li>
+          <li><a href="/transparencia.html">Transparência</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1" class="container">
+
+<section class="card">
+  <h1>Transparência</h1>
+  <p>Relatórios, resultados e prestação de contas.</p>
+
+  <h2>Relatórios</h2>
+  <ul>
+    <li><a href="#">Balanço Anual 2024 (PDF)</a></li>
+    <li><a href="#">Relatório de Impacto 2024 (PDF)</a></li>
+  </ul>
+
+  <h2>Métricas resumidas</h2>
+  <canvas id="graficoPizza2" width="640" height="400" aria-label="Distribuição de recursos por projeto" role="img"></canvas>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  ONGCharts.drawPie('graficoPizza2', {
+    labels: ['Educação','Saúde','Ambiente','Outros'],
+    values: [50,20,20,10]
+  });
+});
+</script>
+
+  </main>
+  <footer class="rodape" role="contentinfo">
+    <div class="container">
+      <p>&copy; 2025 Plataforma ONG — Acessível, segura e aberta.</p>
+    </div>
+  </footer>
+  <script src="/js/masks.js" defer></script>
+  <script src="/js/menu.js" defer></script>
+  <script src="/js/cha
+  <script type="module" src="js/templates.js"></script>
+  <script type="module" src="js/forms.js"></script>
+  <script type="module" src="js/app.js"></script>
+rts.js" defer></script>
+</body>
+</html>
