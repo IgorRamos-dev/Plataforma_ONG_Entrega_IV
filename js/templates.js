@@ -36,7 +36,7 @@ export const pageTemplates = {
   <section class="section">
     <div class="container">
       <h1>Bem-vindo à Plataforma ONG</h1>
-      <p class="text-muted">Transformando a estrutura da EP1/EP2 em uma aplicação interativa (EP3).</p>
+
     </div>
   </section>`,
   projetos: () => `

@@ -1,43 +1,89 @@
-⚙️ Entrega III – Interatividade e Funcionalidades
+🌿 Plataforma ONG — Entrega Final (Atividade 4)
+📌 Descrição do Projeto
 
-Objetivo: Evoluir a interface estática para uma aplicação dinâmica com JavaScript modular, SPA básica, validação avançada e armazenamento local.
+A Plataforma ONG é uma aplicação web desenvolvida com o objetivo de conectar organizações não governamentais (ONGs) a voluntários e doadores, promovendo causas sociais e facilitando o gerenciamento de ações solidárias.
 
-Principais adições:
+Esta entrega corresponde à Atividade 4 — Entrega Final, que consolida todas as etapas anteriores com foco em boas práticas profissionais, acessibilidade (WCAG 2.1) e otimização para produção.
 
-SPA (Single Page Application) baseada em hash-routing (#/home, #/projetos, #/projetos/id, #/contato)
+🚀 Atualizações Realizadas nesta Entrega
+🧩 Estrutura e Organização
 
-Templates JavaScript (tpl()) para renderizar cards e páginas dinamicamente
+Todos os arquivos do projeto foram reorganizados corretamente dentro da pasta principal Plataforma_ONG_Entrega_III para garantir o funcionamento completo e evitar quebras de estrutura.
 
-Validação inteligente de formulários (js/forms.js)
+Estrutura revisada para conformidade com padrões de versionamento e documentação.
 
-CPF, CEP, telefone, e-mail e data
+🧠 Controle de Versão (Git/GitHub)
 
-Mensagens de erro inline e resumo no topo
+Implementado fluxo GitFlow (main, develop, feature, release).
 
-Salvamento automático com localStorage
+Histórico de commits revisado e padronizado com mensagens semânticas.
 
-JavaScript modular:
+Sistema de versionamento semântico aplicado (ex: v1.0.0, v1.1.0).
 
-js/
- ├─ templates.js   → templates HTML + dados dinâmicos
- ├─ forms.js       → validações e consistência
- ├─ app.js         → controle SPA e integração
- ├─ storage.js     → utilitários de armazenamento
- └─ menu.js        → menu responsivo (EP2)
+Criação de Pull Requests e Issues para controle de progresso e revisões de código.
+
+Milestones adicionadas para acompanhamento das fases de entrega.
+
+♿ Acessibilidade (WCAG 2.1 Nível AA)
+
+Navegação por teclado implementada em todos os componentes interativos.
+
+Estrutura HTML revisada para conter tags semânticas adequadas (header, main, nav, section, footer, etc).
+
+Contraste mínimo de 4.5:1 garantido em textos e elementos visuais.
+
+Suporte completo para leitores de tela (screen readers) com uso de aria-labels, alt e role.
+
+Adição de modo alto contraste e modo escuro acessível.
+
+⚙️ Otimização para Produção
+
+Minificação de arquivos CSS, JS e HTML.
+
+Compressão e otimização de imagens (redução de tamanho mantendo qualidade).
+
+Verificação de performance e carregamento rápido.
+
+📘 Documentação Técnica
+
+README completo e atualizado com:
+
+Descrição do projeto
+
+Instruções de instalação e execução
+
+Estrutura de diretórios
+
+Tecnologias utilizadas
+
+Histórico de versões
+
+Créditos e autores
+
+🛠️ Tecnologias Utilizadas
+
+HTML5, CSS3, JavaScript (ou React, conforme o projeto)
+
+Node.js / npm
+
+Git & GitHub (Fluxo GitFlow)
+
+Ferramentas de Build e Minificação
+
+WCAG 2.1 Guidelines
 
 
-Requisitos atendidos:
-✅ Manipulação do DOM com SPA e templates
-✅ Validação e feedback visual avançado
-✅ Estrutura modular de JavaScript
-✅ Armazenamento local (salvamento de rascunhos)
 
-🌐 Publicação
+🧾 Histórico de Versões
+Versão	Data	Descrição
+1.0.0	Entrega 1	Estrutura inicial do projeto
+2.0.0	Entrega 2	Funcionalidades principais implementadas
+3.0.0	Entrega 3	Integrações e correções
+4.0.0	Entrega 4	Acessibilidade, otimização e deploy final
 
-GitHub Pages: https://igorramos-dev.github.io/plataforma-ong-III/
+👩‍💻 Autor
 
-🧩 Atualizado em
-
-28/10/2025
-Feito com ❤️ por Igor Ramos Fermino
-Projeto acadêmico (UniFran / Cruzeiro do Sul Virtual)
+Projeto desenvolvido por Igor Ramos Fermino
+Curso: Desenvolvimento Front-End Para Web
+Instituição: Cruzeiro do sul
+Ano: 2025

@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "build": "webpack --mode production",
+    "minify:js": "terser dist/*.js --compress --mangle -o dist/app.min.js",
+    "minify:css": "postcss dist/*.css --use cssnano -d dist/",
+    "compress:images": "imagemin src/images/* --out-dir=dist/images"
+  }
+}

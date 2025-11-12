@@ -1,0 +1,12 @@
+/* High contrast mode */
+:root {
+  --bg: #000;
+  --fg: #fff;
+  --accent: #00ff00;
+}
+html.high-contrast, body.high-contrast {
+  background: var(--bg);
+  color: var(--fg);
+}
+a { color: var(--accent); outline: 2px solid var(--accent); }
+button:focus, a:focus, input:focus, textarea:focus { outline: 3px solid var(--accent); }

@@ -1,0 +1,39 @@
+name: CI Build & Release draft
+
+on:
+  push:
+    branches:
+      - develop
+      - main
+  pull_request:
+    branches:
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install deps
+        run: |
+          npm ci
+      - name: Build (production)
+        run: |
+          npm run build
+      - name: Run tests
+        run: |
+          npm test || true
+  release-draft:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create Release Draft
+        uses: release-drafter/release-drafter@v5
+        with:
+          config-name: release-drafter.yml

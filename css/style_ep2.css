@@ -16,7 +16,8 @@
 *{box-sizing:border-box}
 body{margin:0; background:var(--neutral-50); color:var(--neutral-800); font:400 16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;}
 .container{width:min(1200px, 92%); margin-inline:auto;}
-.section{padding:var(--space-5) 0;}
+.section {
+  padding: var(--space-0) 0;}
 h1{font-size:var(--fs-2xl); line-height:var(--lh-tight); margin:0 0 var(--space-2);}
 h2{font-size:var(--fs-xl); line-height:var(--lh-tight); margin:0 0 var(--space-2);}
 h3{font-size:var(--fs-lg); margin:0 0 .5rem;}

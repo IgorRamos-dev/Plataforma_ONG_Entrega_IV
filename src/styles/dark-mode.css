@@ -1,0 +1,12 @@
+/* Accessible dark mode */
+:root {
+  --bg: #121212;
+  --fg: #e6e6e6;
+  --muted: #bdbdbd;
+}
+html.dark, body.dark {
+  background: var(--bg);
+  color: var(--fg);
+}
+a { color: #9ecbff; }
+button:focus, a:focus, input:focus, textarea:focus { outline: 2px dashed #9ecbff; }
